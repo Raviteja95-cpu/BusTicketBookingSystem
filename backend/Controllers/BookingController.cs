@@ -9,6 +9,7 @@ namespace BusBookingApi.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
+    [Microsoft.AspNetCore.Authorization.Authorize]
     public class BookingController : ControllerBase
     {
         private readonly IBookingService _bookingService;

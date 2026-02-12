@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import { AuthService } from './services/auth.service';
 
 @Component({
   selector: 'app-root',
@@ -12,11 +13,21 @@ import { CommonModule } from '@angular/common';
       <nav class="nav-links">
         <a routerLink="/book" routerLinkActive="active" class="nav-item">Booking</a>
         <a routerLink="/tracking" routerLinkActive="active" class="nav-item">Boarding List</a>
+        
+        <button *ngIf="!auth.isLoggedIn" (click)="login()" class="auth-btn">Login</button>
+        <button *ngIf="auth.isLoggedIn" (click)="logout()" class="auth-btn">Logout</button>
       </nav>
     </header>
 
     <main class="content">
-      <router-outlet></router-outlet>
+      <div *ngIf="!auth.isLoggedIn" class="login-overlay">
+        <div class="login-card">
+          <h2>Protected Access</h2>
+          <p>Please log in to manage bookings.</p>
+          <button (click)="login()" class="primary-btn">Login as Admin</button>
+        </div>
+      </div>
+      <router-outlet *ngIf="auth.isLoggedIn"></router-outlet>
     </main>
 
     <footer class="main-footer">
@@ -40,6 +51,7 @@ import { CommonModule } from '@angular/common';
     }
     .nav-links {
       display: flex;
+      align-items: center;
       gap: 20px;
     }
     .nav-item {
@@ -56,9 +68,46 @@ import { CommonModule } from '@angular/common';
       background: var(--flix-black);
       color: var(--flix-green);
     }
+    .auth-btn {
+      background: var(--flix-black);
+      color: var(--flix-green);
+      border: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+    }
     .content {
       padding: 20px;
       min-height: calc(100vh - 120px);
+      position: relative;
+    }
+    .login-overlay {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: rgba(255,255,255,0.9);
+      z-index: 10;
+    }
+    .login-card {
+      background: white;
+      padding: 40px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .primary-btn {
+      background: var(--flix-green);
+      color: var(--flix-black);
+      border: none;
+      padding: 12px 24px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 1.1rem;
+      margin-top: 20px;
     }
     .main-footer {
       text-align: center;
@@ -69,5 +118,13 @@ import { CommonModule } from '@angular/common';
   `]
 })
 export class AppComponent {
-  title = 'frontend';
+  auth = inject(AuthService);
+
+  login() {
+    this.auth.login('admin', 'admin123').subscribe();
+  }
+
+  logout() {
+    this.auth.logout();
+  }
 }

@@ -10,39 +10,40 @@ A production-level Bus Ticket Booking System for a Bus Conductor, built with a .
 - **Optimal Boarding Algorithm**: Minimizes total boarding time by prioritizing passengers based on seat depth (farthest seats board first to prevent aisle blockage).
 
 ## 🛠️ Technology Stack
-- **Backend**: .NET Core Web API (NET 10.0)
-- **Database**: MySQL (using `root/root` as configured)
+- **Backend**: .NET 10.0 Web API
+- **Security**: JWT Bearer Authentication
+- **Database**: Entity Framework Core (In-Memory for easy testing)
 - **Frontend**: Angular 17
-- **ORM**: Entity Framework Core with Pomelo MySQL
 
-## 📋 Setup Instructions
+## 📋 Run Instructions
 
-### Prerequisites
-- .NET 10.0 SDK
-- Node.js v18.17.0+
-- MySQL Server (Localhost)
-
-### Backend Setup
+### 1. Start the Backend
 1. Open a terminal in the `backend` folder.
-2. Ensure your MySQL server is running.
-3. Database and tables will be automatically created on the first run via `EnsureCreated()`.
-4. Update `appsettings.json` if your password differs from `root`.
-5. Run the backend:
+2. Run the command:
    ```bash
    dotnet run
    ```
+3. The API will be available at [http://localhost:5253](http://localhost:5253).
+4. You can explore the API via Swagger at [http://localhost:5253/swagger](http://localhost:5253/swagger).
 
-### Frontend Setup
+### 2. Start the Frontend
 1. Open a terminal in the `frontend` folder.
-2. Install dependencies:
+2. Ensure dependencies are installed:
    ```bash
    npm install
    ```
-3. Run the development server:
+3. Run the command:
    ```bash
    npm start
    ```
-4. Access the app at [http://localhost:4200](http://localhost:4200).
+4. Access the application at [http://localhost:4200](http://localhost:4200).
+
+### 3. Log In & Use
+1. The system is **Secured**. When you open the frontend, you will see a "Protected Access" screen.
+2. Click **"Login as Admin"**.
+   - This uses test credentials (`admin` / `admin123`) to get a JWT token.
+   - The token is automatically attached to all subsequent requests.
+3. You can now book seats and manage the boarding list!
 
 ## 🧩 Boarding Optimization Algorithm
 The system uses a **Greedy Depth-First** approach for boarding:
