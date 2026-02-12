@@ -41,8 +41,10 @@ app.MapControllers();
 app.UseDefaultFiles();
 app.UseStaticFiles();
 
-// If no API route matches, serve `index.html` so SPA routing works.
-app.MapFallbackToFile("index.html");
+// If no API route matches, serve the SPA's index. The frontend build
+// files are packaged under `wwwroot/browser` (see frontend build output),
+// so fall back to that path.
+app.MapFallbackToFile("browser/index.html");
 
 // Ensure Database is created (disabled while DB provider compatibility is resolved)
 // using (var scope = app.Services.CreateScope())
