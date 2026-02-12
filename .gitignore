@@ -1,0 +1,45 @@
+## Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+## Build
+bin/
+obj/
+publish/
+
+## Node
+node_modules/
+dist/
+frontend/dist/
+
+## IDEs
+.idea/
+.vscode/
+
+## OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+## OneDrive / Windows profile cruft
+AppData/
+Cookies/
+Local Settings/
+My Documents/
+NetHood/
+PrintHood/
+Recent/
+SendTo/
+Start Menu/
+Templates/
+NTUSER.DAT*
+OneDrive/
+
+## Logs
+*.log
+
+## Docker
+/.docker/
